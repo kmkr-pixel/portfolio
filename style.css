@@ -175,6 +175,13 @@ h3 {
   padding-top: 76px;
 }
 
+.profile-lead {
+  max-width: 880px;
+  margin: -10px 0 32px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
 .intro-grid,
 .capability-grid,
 .skill-table {
@@ -231,6 +238,36 @@ h3 {
 .metrics span {
   margin-top: 8px;
   color: rgba(255, 255, 255, 0.72);
+}
+
+.section--experience {
+  padding-top: 24px;
+}
+
+.career-list {
+  display: grid;
+  gap: 14px;
+}
+
+.career-item {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 22px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.career-period {
+  margin: 0;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.career-item p:last-child {
+  margin: 0;
+  color: var(--muted);
 }
 
 .work-list {
@@ -502,6 +539,11 @@ ul {
 
   .work-card--featured {
     display: block;
+  }
+
+  .career-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 
   .sheet-summary,
