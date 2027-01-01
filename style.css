@@ -45,6 +45,7 @@ a {
 .nav {
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 10px;
   max-width: 1180px;
   width: 100%;
@@ -59,8 +60,106 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 6px;
   text-decoration: none;
+  white-space: nowrap;
   color: rgba(255, 255, 255, 0.88);
   background: rgba(255, 255, 255, 0.08);
+}
+
+/* 「相談」を一番目立たせる青いボタン */
+.nav a.nav-cta,
+.sticky-nav a.nav-cta {
+  border-color: var(--blue);
+  color: var(--white);
+  background: var(--blue);
+  font-weight: 700;
+}
+
+/* 見出しが追従バーに隠れないようにします */
+.section[id] {
+  scroll-margin-top: 54px;
+}
+
+.sticky-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 0 clamp(18px, 5vw, 72px);
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.sticky-nav__inner,
+.sticky-nav__home,
+.sticky-nav__links {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.sticky-nav__inner {
+  justify-content: flex-end;
+  gap: 16px;
+  max-width: 1180px;
+  height: 53px;
+  margin: 0 auto;
+}
+
+.sticky-nav__home {
+  gap: 16px;
+  margin-right: auto;
+}
+
+.sticky-nav__links {
+  gap: 12px;
+}
+
+.sticky-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.sticky-nav a.nav-cta {
+  min-height: 36px;
+  margin-left: 6px;
+  padding: 0 18px;
+  border-radius: 6px;
+}
+
+/* 現在地は青文字と下線だけで示します */
+.sticky-nav a[aria-current="location"] {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.sticky-nav a.nav-cta[aria-current="location"] {
+  color: var(--white);
+  text-underline-offset: 4px;
+}
+
+.sticky-nav a.sticky-nav__back {
+  padding-left: 0;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.sticky-nav__location {
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
 }
 
 .hero__content {
@@ -557,8 +656,17 @@ ul {
 
   .nav {
     justify-content: flex-start;
-    overflow-x: auto;
-    padding-bottom: 4px;
+  }
+
+  .sticky-nav__location {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  /* スマホ幅のスキルシートでは戻りリンクと「相談」だけを表示します */
+  .sticky-nav--sheet .sticky-nav__links a:not(.nav-cta) {
+    display: none;
   }
 }
 
@@ -579,5 +687,46 @@ ul {
   .section {
     padding-top: 58px;
     padding-bottom: 58px;
+  }
+
+  .nav {
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .nav a {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 6px;
+    font-size: 0.875rem;
+  }
+
+  .sticky-nav {
+    padding: 0 10px;
+  }
+
+  .sticky-nav__links {
+    flex: 1;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .sticky-nav--sheet .sticky-nav__links {
+    justify-content: flex-end;
+  }
+
+  .sticky-nav a {
+    min-width: 44px;
+    padding: 0 6px;
+    font-size: 0.9rem;
+  }
+
+  .sticky-nav a.nav-cta {
+    margin-left: 4px;
+    padding: 0 14px;
+  }
+
+  .sticky-nav a.sticky-nav__back {
+    padding-left: 4px;
   }
 }

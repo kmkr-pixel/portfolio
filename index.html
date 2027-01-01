@@ -9,15 +9,16 @@
       content="広告運用、ASO、Braze/CRM、Google Apps Script、Python、SQL、AIを使って、マーケティングと業務改善を仕組み化する実績紹介ポートフォリオ。"
     />
     <link rel="stylesheet" href="style.css" />
+    <script src="nav.js" defer></script>
   </head>
   <body>
     <header class="hero">
       <nav class="nav" aria-label="主要ナビゲーション">
-        <a href="#profile">Profile</a>
-        <a href="#experience">Experience</a>
-        <a href="#works">Works</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+        <a href="#profile">概要</a>
+        <a href="#experience">経歴</a>
+        <a href="#works">実績</a>
+        <a href="#skills">スキル</a>
+        <a class="nav-cta" href="#contact">相談</a>
       </nav>
       <div class="hero__content">
         <p class="eyebrow">Business Automation / Data Engineering / AI Workflow</p>
@@ -32,6 +33,18 @@
         </div>
       </div>
     </header>
+
+    <nav class="sticky-nav" aria-label="追従ナビゲーション" hidden>
+      <div class="sticky-nav__inner">
+        <div class="sticky-nav__links">
+          <a href="#profile">概要</a>
+          <a href="#experience">経歴</a>
+          <a href="#works">実績</a>
+          <a href="#skills">スキル</a>
+          <a class="nav-cta" href="#contact">相談</a>
+        </div>
+      </div>
+    </nav>
 
     <main>
       <section id="profile" class="section section--intro">
